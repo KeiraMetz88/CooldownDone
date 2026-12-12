@@ -214,6 +214,7 @@ local function sortedSpells(spells)
 end
 
 function CooldownDone:prepareSettings()
+    CooldownDoneRegisterControls()
     local voiceIDOptions = {}
     local voiceIDDefault = nil
     local ttsVoices = C_VoiceChat.GetTtsVoices()

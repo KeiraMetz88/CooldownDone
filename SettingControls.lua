@@ -89,7 +89,7 @@ function CDDSettingsEditboxAndButtonBuildFunction(addOnName, category, layout, d
     if dataTbl.key then
         setting = LibBlzSettings.RegisterSetting(addOnName, category, dataTbl, database, Settings.VarType.String, dataTbl.name)
     end
-     local data = {
+    local data = {
         key = dataTbl.key,
         name = dataTbl.name,
         tooltip = dataTbl.tooltip,
@@ -108,10 +108,6 @@ function CDDSettingsEditboxAndButtonBuildFunction(addOnName, category, layout, d
     return setting, initializer
 end
 
-LibBlzSettings.RegisterControl("CDD_EDITBOX_AND_BUTTON", function (addOnName, category, layout, dataTbl, database)
-    return CDDSettingsEditboxAndButtonBuildFunction(addOnName, category, layout, dataTbl, database)
-end, nil, nil)
-
 CDDSettingsListSectionLabelMixin = CreateFromMixins();
 
 function CDDSettingsListSectionLabelMixin:Init(initializer)
@@ -120,26 +116,34 @@ function CDDSettingsListSectionLabelMixin:Init(initializer)
     self.Title:SetWidth(self:GetWidth() - 7)
 end
 
-LibBlzSettings.RegisterControl("CDD_LABEL", function (addOnName, category, layout, dataTbl, database)
-    local initializer = Settings.CreateSettingInitializer("CDDSettingsListSectionLabelTemplate", dataTbl)
+function CooldownDoneRegisterControls()
+    LibBlzSettings.RegisterControl("CDD_EDITBOX_AND_BUTTON", function (addOnName, category, layout, dataTbl, database)
+        return CDDSettingsEditboxAndButtonBuildFunction(addOnName, category, layout, dataTbl, database)
+    end, nil, nil)
 
-    if dataTbl.canSearch or dataTbl.canSearch == nil then
-        initializer:AddSearchTags(dataTbl.name)
-    end
+    LibBlzSettings.RegisterControl("CDD_LABEL", function (addOnName, category, layout, dataTbl, database)
+        local initializer = Settings.CreateSettingInitializer("CDDSettingsListSectionLabelTemplate", dataTbl)
 
-    layout:AddInitializer(initializer)
+        if dataTbl.canSearch or dataTbl.canSearch == nil then
+            initializer:AddSearchTags(dataTbl.name)
+        end
 
-    return _, initializer
-end, nil, nil)
+        layout:AddInitializer(initializer)
 
-LibBlzSettings.RegisterControl("CDD_LABEL3", function (addOnName, category, layout, dataTbl, database)
-    local initializer = Settings.CreateSettingInitializer("CDDSettingsListSectionLabel3Template", dataTbl)
+        return nil, initializer
+    end, nil, nil)
 
-    if dataTbl.canSearch or dataTbl.canSearch == nil then
-        initializer:AddSearchTags(dataTbl.name)
-    end
+    LibBlzSettings.RegisterControl("CDD_LABEL3", function (addOnName, category, layout, dataTbl, database)
+        local initializer = Settings.CreateSettingInitializer("CDDSettingsListSectionLabel3Template", dataTbl)
 
-    layout:AddInitializer(initializer)
+        if dataTbl.canSearch or dataTbl.canSearch == nil then
+            initializer:AddSearchTags(dataTbl.name)
+        end
 
-    return _, initializer
-end, nil, nil)
+        layout:AddInitializer(initializer)
+
+        return nil, initializer
+    end, nil, nil)
+end
+
+CooldownDoneRegisterControls()
